@@ -82,8 +82,7 @@ On user PC, verified scaffold root: force-app/, config/, scripts/, .vscode/, .hu
 ## Test / deployment evidence
 Org authentication verified via screenshot. SOQL verified one synthetic citizen, five active departments, one grievance, two related department work items and one linked Draft SLA extension. Metadata retrieval and Module 2 metadata deployments succeeded. Apex tests have not yet been executed. User reports tracking form submitted.
 
-## Next task
-M2.6: Implement the Grievance Status Path.
+
 
 ## M2.5 - Custom List Views
 
@@ -99,3 +98,23 @@ Status: Implemented and deployed.
 - Complete remaining individual list-view result checks during M2.7.
 
 Deployment ID: 0Afaj00000vxdu9CAA
+
+## M2.6 - Grievance Status Path
+
+Status: Completed (20 December 2026)
+
+- Enabled Salesforce Path through metadata.
+- Created and deployed Grievance_Lifecycle PathAssistant.
+- Configured all six grievance status stages.
+- Configured stage-specific key fields and guidance.
+- Integrated Path into Grievance_Record_Page FlexiPage.
+- Verified current status highlighting and expandable guidance.
+- Verified Submitted stage key fields and guidance.
+- Preserved existing grievance information and related lists.
+- Verified two Department Work records and one SLA Extension.
+- Demo grievance GRV-00001 remains Submitted.
+- Status transition enforcement and automation remain pending.
+
+## Next task
+
+M2.7: Module 2 testing and implementation documentation.

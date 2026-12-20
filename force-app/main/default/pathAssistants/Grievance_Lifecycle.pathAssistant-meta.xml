@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Grievance__c</entityName>
+    <fieldName>Status__c</fieldName>
+    <masterLabel>Grievance Lifecycle</masterLabel>
+
+    <pathAssistantSteps>
+        <fieldNames>Citizen__c</fieldNames>
+        <fieldNames>Category__c</fieldNames>
+        <fieldNames>Locality__c</fieldNames>
+        <fieldNames>Priority__c</fieldNames>
+        <fieldNames>Description__c</fieldNames>
+        <info>Verify citizen information, complaint details, locality and priority before assigning the grievance.</info>
+        <picklistValueName>Submitted</picklistValueName>
+    </pathAssistantSteps>
+
+    <pathAssistantSteps>
+        <fieldNames>Primary_Department__c</fieldNames>
+        <fieldNames>Priority__c</fieldNames>
+        <fieldNames>SLA_Due_Date__c</fieldNames>
+        <info>Assign the appropriate department and verify the expected resolution deadline.</info>
+        <picklistValueName>Assigned</picklistValueName>
+    </pathAssistantSteps>
+
+    <pathAssistantSteps>
+        <fieldNames>Primary_Department__c</fieldNames>
+        <fieldNames>SLA_Due_Date__c</fieldNames>
+        <fieldNames>Priority__c</fieldNames>
+        <info>Monitor departmental work, progress and SLA deadlines. Review any pending mandatory work.</info>
+        <picklistValueName>In Progress</picklistValueName>
+    </pathAssistantSteps>
+
+    <pathAssistantSteps>
+        <fieldNames>Resolution_Notes__c</fieldNames>
+        <fieldNames>Resolution_Date__c</fieldNames>
+        <info>Verify completion of mandatory departmental work and document the grievance resolution.</info>
+        <picklistValueName>Resolved</picklistValueName>
+    </pathAssistantSteps>
+
+    <pathAssistantSteps>
+        <fieldNames>Resolution_Date__c</fieldNames>
+        <fieldNames>Resolution_Notes__c</fieldNames>
+        <info>Confirm resolution details and complete the grievance closure review.</info>
+        <picklistValueName>Closed</picklistValueName>
+    </pathAssistantSteps>
+
+    <pathAssistantSteps>
+        <fieldNames>Resolution_Notes__c</fieldNames>
+        <info>Document the reason for rejection and ensure the decision is properly reviewed.</info>
+        <picklistValueName>Rejected</picklistValueName>
+    </pathAssistantSteps>
+
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>
