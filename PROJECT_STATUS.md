@@ -1,6 +1,6 @@
 # Project Status — Citizen Grievance Redressal Portal
 
-Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 implemented; M1.7 Schema Builder ER diagram verified, documentation commit pending.
+Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 implemented and documented; M2 not started.
 
 ## Completed
 - Selected project #94, Civora Public Services Authority (fictional).
@@ -21,7 +21,7 @@ Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 impl
 
 - Prepared submission problem statement in Citizen_Grievance_Problem_Statement.docx with 17 stories mapped to epics A–I (portal conditional). GitHub push verified via terminal screenshot: main commit 2c815a5, docs/Citizen_Grievance_Problem_Statement.docx.
 
-- Implementation Google Doc created and outline verified (all nine epics): https://docs.google.com/document/d/1OslAivIc_sM03dymtBducqE-SPUVDpG11lxbKMI__XI/edit. Reviewer permissions remain to be confirmed.
+- Implementation Google Doc updated with setup, Epic A implementation, test evidence, 25 embedded screenshots with captions, and pending milestones across all nine epics. A 27-page PDF export was checked for figure/caption placement. Original link retained: https://docs.google.com/document/d/1OslAivIc_sM03dymtBducqE-SPUVDpG11lxbKMI__XI/edit. Reviewer permissions remain to be confirmed.
 
 - Project status update pushed to GitHub (commit 50ff9cc verified from screenshot). User confirmed official Google Form submission on 20 December 2026; reviewer permissions have not been independently verified.
 
@@ -39,7 +39,7 @@ Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 impl
 
 - M1.6: All six Grievance fields retrieved: Hours_Since_Registration__c, Resolution_Hours__c, SLA_State__c (formulas); Total_Work__c, Open_Work__c, Open_Mandatory_Work__c (roll-ups). Baseline SOQL for GRV-00001 returned 0.97 hours, null resolution hours, Not Set SLA state and counts 2/2/2. Primary_Department__c metadata confirmed active required lookup filter Department__c.Active__c equals True (lookup itself optional). Local Git status shows six new field XMLs, modified Primary_Department field and Grievance layout. Post-restore SOQL verified counts 2/2/2; intermediate recalculation result (2/1/1) not independently verified. GitHub main push verified (887c0fb).
 
-- M1.7: Schema Builder screenshot verified all five project objects (Citizen, Department, Grievance, Department Work, SLA Extension) and all five core relationships: Citizen–Grievance, Department–Grievance and Grievance–SLA Extension lookups; Department Work master-detail to both Grievance and Department. Save cropped screenshot as docs/ER_Diagram.png, add to Epic A Google Doc and commit (not yet verified).
+- M1.7: Schema Builder screenshot verified all five project objects (Citizen, Department, Grievance, Department Work, SLA Extension) and all five core relationships: Citizen–Grievance, Department–Grievance and Grievance–SLA Extension lookups; Department Work master-detail to both Grievance and Department. ER diagram saved as docs/ER_Diagram.png and pushed to GitHub main along with project status (013159e, verified from terminal screenshot). Schema Builder screenshot embedded in the implementation Google Doc.
 
 ## Decisions
 - Native Salesforce Lightning app, custom Grievance__c and department queues; no standalone backend.
@@ -49,9 +49,9 @@ Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 impl
 - Draft SLA clock-hour policy 24/48/72; not a verified government SLA.
 
 ## Pending
-- Continue populating implementation Google Doc with real evidence; verify reviewer permissions if needed.
-- M1.7: Save verified Schema Builder screenshot as docs/ER_Diagram.png, add to Epic A documentation and commit. Intermediate roll-up recalculation evidence remains outstanding. Next M2: Lightning app configuration. SLA approval automation and access restrictions remain pending.
-- M1–M9: Data model, configuration, security, automation, Apex, LWC, analytics, tests/deployment and documentation/demo.
+- Continue adding implementation evidence after subsequent modules; verify reviewer permissions if needed.
+- Intermediate roll-up recalculation evidence remains outstanding. Next M2: Lightning app configuration. SLA approval automation and access restrictions remain pending.
+- M2–M9: Configuration, security, automation, Apex, LWC, analytics, tests/deployment and final documentation/demo.
 - Confirm revised submission deadline (provided notice says December 6; date now December 20, 2026).
 
 ## Current file structure
@@ -60,10 +60,10 @@ Citizen-Grievance-Redressal-Portal/
 ├── PROJECT_BLUEPRINT.md
 └── PROJECT_STATUS.md
 ```
-On user PC, verified scaffold root: force-app/, config/, scripts/, .vscode/, .husky/, sfdx-project.json, package.json, README.md, .gitignore and standard tooling files. Both planning files verified in GitHub main branch. DOCX uploaded to docs/ on GitHub main. Citizen metadata verified in force-app/main/default/objects/Citizen__c/, tabs/Citizen__c.tab-meta.xml and layouts/Citizen__c-Citizen Layout.layout-meta.xml. Department metadata retrieved in objects/Department__c/, tabs/Department__c.tab-meta.xml and layouts/Department__c-Department Layout.layout-meta.xml (GitHub commit verified). Grievance metadata retrieved at objects/Grievance__c/, tabs/Grievance__c.tab-meta.xml and layouts/Grievance__c-Grievance Layout.layout-meta.xml; push verified. Department Work metadata retrieved at objects/Department_Work__c/, tabs/Department_Work__c.tab-meta.xml, layouts/Department_Work__c-Department Work Layout.layout-meta.xml; Department and Grievance layouts updated; push verified. SLA Extension metadata retrieved in objects/SLA_Extension__c/, tabs/SLA_Extension__c.tab-meta.xml and layouts/SLA_Extension__c-SLA Extension Layout.layout-meta.xml; Grievance layout modified; push verified. M1.6 metadata in objects/Grievance__c/fields/ and updated Grievance layout retrieved; push verified. Planned: docs/ER_Diagram.png (screenshot verified, repo file pending) and data/.
+On user PC, verified scaffold root: force-app/, config/, scripts/, .vscode/, .husky/, sfdx-project.json, package.json, README.md, .gitignore and standard tooling files. Both planning files verified in GitHub main branch. DOCX uploaded to docs/ on GitHub main. Citizen metadata verified in force-app/main/default/objects/Citizen__c/, tabs/Citizen__c.tab-meta.xml and layouts/Citizen__c-Citizen Layout.layout-meta.xml. Department metadata retrieved in objects/Department__c/, tabs/Department__c.tab-meta.xml and layouts/Department__c-Department Layout.layout-meta.xml (GitHub commit verified). Grievance metadata retrieved at objects/Grievance__c/, tabs/Grievance__c.tab-meta.xml and layouts/Grievance__c-Grievance Layout.layout-meta.xml; push verified. Department Work metadata retrieved at objects/Department_Work__c/, tabs/Department_Work__c.tab-meta.xml, layouts/Department_Work__c-Department Work Layout.layout-meta.xml; Department and Grievance layouts updated; push verified. SLA Extension metadata retrieved in objects/SLA_Extension__c/, tabs/SLA_Extension__c.tab-meta.xml and layouts/SLA_Extension__c-SLA Extension Layout.layout-meta.xml; Grievance layout modified; push verified. M1.6 metadata in objects/Grievance__c/fields/ and updated Grievance layout retrieved; push verified. ER diagram docs/ER_Diagram.png pushed to main (013159e). Planned: data/.
 
 ## Test / deployment evidence
 Org authentication verified via screenshot. SOQL verified one synthetic citizen, five active departments, one grievance, two related department work items and one linked Draft SLA extension. Metadata retrieval succeeded; no metadata deployment or Apex tests yet. User reports tracking form submitted.
 
 ## Next task
-M1.7: save Schema Builder screenshot and commit documentation/status. Then M2: Lightning app configuration.
+M2: Lightning app configuration. Do not start until the user proceeds. Copy this updated status file to the local repository root and commit it; this latest documentation-status revision has not been pushed to GitHub.
