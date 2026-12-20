@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Citizen_Directory</fullName>
+    <columns>NAME</columns>
+    <columns>Citizen_Reference__c</columns>
+    <columns>Locality__c</columns>
+    <columns>Communication_Consent__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>Citizen Directory</label>
+</ListView>

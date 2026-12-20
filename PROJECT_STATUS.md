@@ -1,4 +1,4 @@
-﻿# Project Status â€” Citizen Grievance Redressal Portal
+# Project Status â€” Citizen Grievance Redressal Portal
 
 Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 implemented and documented; M2 in progress; M2.1 and M2.2 completed.
 
@@ -80,7 +80,22 @@ Citizen-Grievance-Redressal-Portal/
 On user PC, verified scaffold root: force-app/, config/, scripts/, .vscode/, .husky/, sfdx-project.json, package.json, README.md, .gitignore and standard tooling files. Both planning files verified in GitHub main branch. DOCX uploaded to docs/ on GitHub main. Citizen metadata verified in force-app/main/default/objects/Citizen__c/, tabs/Citizen__c.tab-meta.xml and layouts/Citizen__c-Citizen Layout.layout-meta.xml. Department metadata retrieved in objects/Department__c/, tabs/Department__c.tab-meta.xml and layouts/Department__c-Department Layout.layout-meta.xml (GitHub commit verified). Grievance metadata retrieved at objects/Grievance__c/, tabs/Grievance__c.tab-meta.xml and layouts/Grievance__c-Grievance Layout.layout-meta.xml; push verified. Department Work metadata retrieved at objects/Department_Work__c/, tabs/Department_Work__c.tab-meta.xml, layouts/Department_Work__c-Department Work Layout.layout-meta.xml; Department and Grievance layouts updated; push verified. SLA Extension metadata retrieved in objects/SLA_Extension__c/, tabs/SLA_Extension__c.tab-meta.xml and layouts/SLA_Extension__c-SLA Extension Layout.layout-meta.xml; Grievance layout modified; push verified. M1.6 metadata in objects/Grievance__c/fields/ and updated Grievance layout retrieved; push verified. ER diagram docs/ER_Diagram.png pushed to main (013159e). Planned: data/.
 
 ## Test / deployment evidence
-Org authentication verified via screenshot. SOQL verified one synthetic citizen, five active departments, one grievance, two related department work items and one linked Draft SLA extension. Metadata retrieval succeeded; no metadata deployment or Apex tests yet. User reports tracking form submitted.
+Org authentication verified via screenshot. SOQL verified one synthetic citizen, five active departments, one grievance, two related department work items and one linked Draft SLA extension. Metadata retrieval and Module 2 metadata deployments succeeded. Apex tests have not yet been executed. User reports tracking form submitted.
 
 ## Next task
-M2.5: Configure custom list views.
+M2.6: Implement the Grievance Status Path.
+
+## M2.5 - Custom List Views
+
+Status: Implemented and deployed.
+
+- Created 10 custom list views across all five custom objects.
+- Configured operational filters for status, priority, SLA breach, mandatory work and active departments.
+- Corrected checkbox filter metadata values.
+- Successfully deployed all 10 list views to CitizenCRM.
+- Confirmed all five custom Grievance views are visible.
+- Verified Submitted Grievances returns the demo grievance.
+- Verified High Priority Grievances returns zero records for the current demo data.
+- Complete remaining individual list-view result checks during M2.7.
+
+Deployment ID: 0Afaj00000vxdu9CAA
