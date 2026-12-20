@@ -51,6 +51,13 @@ Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 impl
 - Grievance and Citizen layouts verified in the Lightning application.
 - Added Citizen Grievances related list and verified linked grievance through SOQL and UI.
 
+- M2.4: Created and deployed three custom Lightning record pages for Grievance, Citizen and Department.
+- Configured app-specific desktop record page assignments through CustomApplication metadata.
+- All three assignments verified through metadata retrieval.
+- UI verification confirmed correct related-record sidebars and existing record data.
+- Initial rendering issue resolved by opening a fresh browser session.
+- Department Work and SLA Extension retain standard record pages with customized page layouts.
+
 ## Decisions
 - Native Salesforce Lightning app, custom Grievance__c and department queues; no standalone backend.
 - Staff CRM and authenticated citizen portal requested; Experience Cloud availability, external license and sharing feasibility must be checked before portal implementation. Staff intake remains first.
@@ -76,4 +83,4 @@ On user PC, verified scaffold root: force-app/, config/, scripts/, .vscode/, .hu
 Org authentication verified via screenshot. SOQL verified one synthetic citizen, five active departments, one grievance, two related department work items and one linked Draft SLA extension. Metadata retrieval succeeded; no metadata deployment or Apex tests yet. User reports tracking form submitted.
 
 ## Next task
-M2.4: Configure Lightning record pages.
+M2.5: Configure custom list views.
