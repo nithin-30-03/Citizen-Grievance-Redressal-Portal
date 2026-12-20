@@ -3,6 +3,16 @@
     <fullName>Primary_Department__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <label>Primary Department</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Department__c.Active__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <infoMessage>Please select an active department.</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
     <referenceTo>Department__c</referenceTo>
     <relationshipLabel>Grievances</relationshipLabel>
     <relationshipName>Grievances</relationshipName>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SLA_State__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    ISPICKVAL(Status__c, &quot;Rejected&quot;),
+    &quot;Not Applicable&quot;,
+    IF(
+        ISBLANK(SLA_Due_Date__c),
+        &quot;Not Set&quot;,
+        IF(
+            NOT(ISBLANK(Resolution_Date__c)),
+            IF(
+                Resolution_Date__c &gt; SLA_Due_Date__c,
+                &quot;Resolved Late&quot;,
+                &quot;Resolved On Time&quot;
+            ),
+            IF(
+                OR(
+                    ISPICKVAL(Status__c, &quot;Resolved&quot;),
+                    ISPICKVAL(Status__c, &quot;Closed&quot;)
+                ),
+                &quot;Resolution Date Missing&quot;,
+                IF(
+                    NOW() &gt; SLA_Due_Date__c,
+                    &quot;Overdue&quot;,
+                    &quot;Within SLA&quot;
+                )
+            )
+        )
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>SLA State</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
