@@ -46,6 +46,11 @@ Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 impl
 - Permission set assignment verified through SOQL (one record returned).
 - Lightning application and all eight navigation tabs verified through browser screenshot.
 
+- M2.3: Customized and deployed page layouts for Citizen, Department, Grievance, Department Work and SLA Extension.
+- Preserved existing field behaviors, system information and related lists.
+- Grievance and Citizen layouts verified in the Lightning application.
+- Added Citizen Grievances related list and verified linked grievance through SOQL and UI.
+
 ## Decisions
 - Native Salesforce Lightning app, custom Grievance__c and department queues; no standalone backend.
 - Staff CRM and authenticated citizen portal requested; Experience Cloud availability, external license and sharing feasibility must be checked before portal implementation. Staff intake remains first.
@@ -71,4 +76,4 @@ On user PC, verified scaffold root: force-app/, config/, scripts/, .vscode/, .hu
 Org authentication verified via screenshot. SOQL verified one synthetic citizen, five active departments, one grievance, two related department work items and one linked Draft SLA extension. Metadata retrieval succeeded; no metadata deployment or Apex tests yet. User reports tracking form submitted.
 
 ## Next task
-M2.3: Configure custom page layouts.
+M2.4: Configure Lightning record pages.
