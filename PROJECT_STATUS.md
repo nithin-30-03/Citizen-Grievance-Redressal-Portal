@@ -1,11 +1,11 @@
-# Project Status — Citizen Grievance Redressal Portal
+﻿# Project Status â€” Citizen Grievance Redressal Portal
 
-Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 implemented and documented; M2 not started.
+Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 implemented and documented; M2 in progress; M2.1 and M2.2 completed.
 
 ## Completed
 - Selected project #94, Civora Public Services Authority (fictional).
-- Reviewed supplied project title list and official A–I documentation rubric (70 marks).
-- Drafted business requirements, user stories, architecture, data model, acceptance criteria and M0–M9 roadmap in PROJECT_BLUEPRINT.md.
+- Reviewed supplied project title list and official Aâ€“I documentation rubric (70 marks).
+- Drafted business requirements, user stories, architecture, data model, acceptance criteria and M0â€“M9 roadmap in PROJECT_BLUEPRINT.md.
 
 - User confirmed Salesforce Developer Edition and requested an authenticated citizen portal.
 - Salesforce CLI installation/update and OAuth login verified from user screenshot: alias CitizenCRM, default org, status Connected. The initial OAuth error was resolved by signing in with the org My Domain URL.
@@ -19,7 +19,7 @@ Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 impl
 
 - Current DX scaffold and planning files verified. Git previously tracked the Windows home directory; initialized a separate project repository and verified .sf, .sfdx and node_modules are ignored. GitHub main branch and initial commit 7f747c7 verified from screenshot.
 
-- Prepared submission problem statement in Citizen_Grievance_Problem_Statement.docx with 17 stories mapped to epics A–I (portal conditional). GitHub push verified via terminal screenshot: main commit 2c815a5, docs/Citizen_Grievance_Problem_Statement.docx.
+- Prepared submission problem statement in Citizen_Grievance_Problem_Statement.docx with 17 stories mapped to epics Aâ€“I (portal conditional). GitHub push verified via terminal screenshot: main commit 2c815a5, docs/Citizen_Grievance_Problem_Statement.docx.
 
 - Implementation Google Doc updated with setup, Epic A implementation, test evidence, 25 embedded screenshots with captions, and pending milestones across all nine epics. A 27-page PDF export was checked for figure/caption placement. Original link retained: https://docs.google.com/document/d/1OslAivIc_sM03dymtBducqE-SPUVDpG11lxbKMI__XI/edit. Reviewer permissions remain to be confirmed.
 
@@ -39,7 +39,12 @@ Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 impl
 
 - M1.6: All six Grievance fields retrieved: Hours_Since_Registration__c, Resolution_Hours__c, SLA_State__c (formulas); Total_Work__c, Open_Work__c, Open_Mandatory_Work__c (roll-ups). Baseline SOQL for GRV-00001 returned 0.97 hours, null resolution hours, Not Set SLA state and counts 2/2/2. Primary_Department__c metadata confirmed active required lookup filter Department__c.Active__c equals True (lookup itself optional). Local Git status shows six new field XMLs, modified Primary_Department field and Grievance layout. Post-restore SOQL verified counts 2/2/2; intermediate recalculation result (2/1/1) not independently verified. GitHub main push verified (887c0fb).
 
-- M1.7: Schema Builder screenshot verified all five project objects (Citizen, Department, Grievance, Department Work, SLA Extension) and all five core relationships: Citizen–Grievance, Department–Grievance and Grievance–SLA Extension lookups; Department Work master-detail to both Grievance and Department. ER diagram saved as docs/ER_Diagram.png and pushed to GitHub main along with project status (013159e, verified from terminal screenshot). Schema Builder screenshot embedded in the implementation Google Doc.
+- M1.7: Schema Builder screenshot verified all five project objects (Citizen, Department, Grievance, Department Work, SLA Extension) and all five core relationships: Citizenâ€“Grievance, Departmentâ€“Grievance and Grievanceâ€“SLA Extension lookups; Department Work master-detail to both Grievance and Department. ER diagram saved as docs/ER_Diagram.png and pushed to GitHub main along with project status (013159e, verified from terminal screenshot). Schema Builder screenshot embedded in the implementation Google Doc.
+
+- M2.1: Created and deployed Citizen_Grievance_Management Lightning application using Salesforce CLI.
+- M2.2: Configured eight navigation tabs and deployed Citizen_Grievance_App_Access permission set.
+- Permission set assignment verified through SOQL (one record returned).
+- Lightning application and all eight navigation tabs verified through browser screenshot.
 
 ## Decisions
 - Native Salesforce Lightning app, custom Grievance__c and department queues; no standalone backend.
@@ -51,14 +56,14 @@ Last updated: 20 December 2026 | Stage: M1 data modelling | Modules 0 and 1 impl
 ## Pending
 - Continue adding implementation evidence after subsequent modules; verify reviewer permissions if needed.
 - Intermediate roll-up recalculation evidence remains outstanding. Next M2: Lightning app configuration. SLA approval automation and access restrictions remain pending.
-- M2–M9: Configuration, security, automation, Apex, LWC, analytics, tests/deployment and final documentation/demo.
+- M2â€“M9: Configuration, security, automation, Apex, LWC, analytics, tests/deployment and final documentation/demo.
 - Confirm revised submission deadline (provided notice says December 6; date now December 20, 2026).
 
 ## Current file structure
 ```
 Citizen-Grievance-Redressal-Portal/
-├── PROJECT_BLUEPRINT.md
-└── PROJECT_STATUS.md
+â”œâ”€â”€ PROJECT_BLUEPRINT.md
+â””â”€â”€ PROJECT_STATUS.md
 ```
 On user PC, verified scaffold root: force-app/, config/, scripts/, .vscode/, .husky/, sfdx-project.json, package.json, README.md, .gitignore and standard tooling files. Both planning files verified in GitHub main branch. DOCX uploaded to docs/ on GitHub main. Citizen metadata verified in force-app/main/default/objects/Citizen__c/, tabs/Citizen__c.tab-meta.xml and layouts/Citizen__c-Citizen Layout.layout-meta.xml. Department metadata retrieved in objects/Department__c/, tabs/Department__c.tab-meta.xml and layouts/Department__c-Department Layout.layout-meta.xml (GitHub commit verified). Grievance metadata retrieved at objects/Grievance__c/, tabs/Grievance__c.tab-meta.xml and layouts/Grievance__c-Grievance Layout.layout-meta.xml; push verified. Department Work metadata retrieved at objects/Department_Work__c/, tabs/Department_Work__c.tab-meta.xml, layouts/Department_Work__c-Department Work Layout.layout-meta.xml; Department and Grievance layouts updated; push verified. SLA Extension metadata retrieved in objects/SLA_Extension__c/, tabs/SLA_Extension__c.tab-meta.xml and layouts/SLA_Extension__c-SLA Extension Layout.layout-meta.xml; Grievance layout modified; push verified. M1.6 metadata in objects/Grievance__c/fields/ and updated Grievance layout retrieved; push verified. ER diagram docs/ER_Diagram.png pushed to main (013159e). Planned: data/.
 
@@ -66,4 +71,4 @@ On user PC, verified scaffold root: force-app/, config/, scripts/, .vscode/, .hu
 Org authentication verified via screenshot. SOQL verified one synthetic citizen, five active departments, one grievance, two related department work items and one linked Draft SLA extension. Metadata retrieval succeeded; no metadata deployment or Apex tests yet. User reports tracking form submitted.
 
 ## Next task
-M2: Lightning app configuration. Do not start until the user proceeds. Copy this updated status file to the local repository root and commit it; this latest documentation-status revision has not been pushed to GitHub.
+M2.3: Configure custom page layouts.

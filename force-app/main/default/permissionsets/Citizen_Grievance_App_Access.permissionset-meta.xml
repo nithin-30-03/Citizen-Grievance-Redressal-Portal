@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>Citizen_Grievance_Management</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <description>Provides access to the Citizen Grievance Management Lightning application.</description>
+    <label>Citizen Grievance App Access</label>
+</PermissionSet>
