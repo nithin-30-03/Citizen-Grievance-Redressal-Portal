@@ -1,6 +1,6 @@
 # Project Status — Citizen Grievance Redressal Portal
 
-Last updated: 20 December 2026 | Stage: M0 documentation setup | Environment, GitHub and problem statement upload verified; no object implementation yet.
+Last updated: 20 December 2026 | Stage: M1 data modelling | Module 0 complete; Citizen object, fields, tab and list view retrieved; layout and GitHub commit pending.
 
 ## Completed
 - Selected project #94, Civora Public Services Authority (fictional).
@@ -25,6 +25,10 @@ Last updated: 20 December 2026 | Stage: M0 documentation setup | Environment, Gi
 
 - Implementation Google Doc created and outline verified (all nine epics): https://docs.google.com/document/d/1OslAivIc_sM03dymtBducqE-SPUVDpG11lxbKMI__XI/edit. Reviewer permissions remain to be confirmed.
 
+- Project status update pushed to GitHub (commit 50ff9cc verified from screenshot). User confirmed official Google Form submission on 20 December 2026; reviewer permissions have not been independently verified.
+
+- M1.1: Citizen__c verified in Object Manager. Citizen_Reference__c (Text 30, unique case-insensitive, external ID), Email__c, Locality__c (Text 100), Communication_Consent__c verified in screenshot. Phone__c, synthetic CIT-001 record and all five custom fields verified by SOQL output (one record, consent false); metadata retrieval succeeded (five fields, custom object, tab and All list view). Duplicate-reference rejection reported by user, screenshot not verified.
+
 ## Decisions
 - Native Salesforce Lightning app, custom Grievance__c and department queues; no standalone backend.
 - Staff CRM and authenticated citizen portal requested; Experience Cloud availability, external license and sharing feasibility must be checked before portal implementation. Staff intake remains first.
@@ -33,8 +37,8 @@ Last updated: 20 December 2026 | Stage: M0 documentation setup | Environment, Gi
 - Draft SLA clock-hour policy 24/48/72; not a verified government SLA.
 
 ## Pending
-- M0: Configure reviewer access and complete tracking form. Continue populating the implementation Google Doc with actual evidence.
-- M1.1: Create Citizen__c, add essential citizen fields and tab, verify using a synthetic record, retrieve object metadata and commit.
+- Continue populating implementation Google Doc with real evidence; verify reviewer permissions if needed.
+- M1.1: Retrieve Citizen page layout, document test evidence and commit/push the retrieved metadata and status file.
 - M1–M9: Data model, configuration, security, automation, Apex, LWC, analytics, tests/deployment and documentation/demo.
 - Confirm revised submission deadline (provided notice says December 6; date now December 18, 2026).
 
@@ -47,7 +51,7 @@ Citizen-Grievance-Redressal-Portal/
 On user PC, verified scaffold root: force-app/, config/, scripts/, .vscode/, .husky/, sfdx-project.json, package.json, README.md, .gitignore and standard tooling files. Both planning files verified in GitHub main branch. DOCX uploaded to docs/ on GitHub main. Planned: docs/, data/.
 
 ## Test / deployment evidence
-Org authentication verified via screenshot. No metadata deployment, Apex tests, or external submissions yet.
+Org authentication verified via screenshot. No metadata deployment or Apex tests yet; user reports tracking form submitted.
 
 ## Next task
-M0: Verify reviewer access to the problem statement, implementation document and demo folder; submit tracking form with student details and all four links. Then begin M1.1.
+M1.1: Retrieve Citizen page layout, verify Git root, commit/push metadata and status. Then begin Department__c.
