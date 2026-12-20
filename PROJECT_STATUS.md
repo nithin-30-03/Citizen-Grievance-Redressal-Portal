@@ -1,6 +1,6 @@
 # Project Status — Citizen Grievance Redressal Portal
 
-Last updated: 20 December 2026 | Stage: M1 data modelling | Module 0 complete; Citizen object, fields, tab and list view retrieved; layout and GitHub commit pending.
+Last updated: 20 December 2026 | Stage: M1 data modelling | Module 0 complete; M1.1 complete; M1.2 Department implemented and verified, GitHub commit pending.
 
 ## Completed
 - Selected project #94, Civora Public Services Authority (fictional).
@@ -29,6 +29,10 @@ Last updated: 20 December 2026 | Stage: M1 data modelling | Module 0 complete; C
 
 - M1.1: Citizen__c verified in Object Manager. Citizen_Reference__c (Text 30, unique case-insensitive, external ID), Email__c, Locality__c (Text 100), Communication_Consent__c verified in screenshot. Phone__c, synthetic CIT-001 record and all five custom fields verified by SOQL output (one record, consent false); metadata retrieval succeeded (five fields, custom object, tab and All list view). Duplicate-reference rejection reported by user, screenshot not verified.
 
+- M1.1 completed: Citizen layout, object, five field XML files, tab and All list view committed and pushed to main (ac85e0f, user screenshot verified). SOQL test returned exactly one CIT-001 record. Duplicate rejection remains user-reported.
+
+- M1.2: Department__c, four custom fields (Department_Code__c unique external ID, Active__c, Queue_Developer_Name__c, Escalation_Contact__c lookup User), tab, layout and All list view verified/retrieved. CLI created five synthetic departments; SOQL returned ROAD, WATER, ELEC, SAN and DRAIN with Active__c=true. Queue and escalation contact intentionally unconfigured until later modules. Commit pending.
+
 ## Decisions
 - Native Salesforce Lightning app, custom Grievance__c and department queues; no standalone backend.
 - Staff CRM and authenticated citizen portal requested; Experience Cloud availability, external license and sharing feasibility must be checked before portal implementation. Staff intake remains first.
@@ -38,7 +42,7 @@ Last updated: 20 December 2026 | Stage: M1 data modelling | Module 0 complete; C
 
 ## Pending
 - Continue populating implementation Google Doc with real evidence; verify reviewer permissions if needed.
-- M1.1: Retrieve Citizen page layout, document test evidence and commit/push the retrieved metadata and status file.
+- M1.2: Commit/push retrieved Department__c metadata and status file; preserve test evidence.
 - M1–M9: Data model, configuration, security, automation, Apex, LWC, analytics, tests/deployment and documentation/demo.
 - Confirm revised submission deadline (provided notice says December 6; date now December 18, 2026).
 
@@ -48,10 +52,10 @@ Citizen-Grievance-Redressal-Portal/
 ├── PROJECT_BLUEPRINT.md
 └── PROJECT_STATUS.md
 ```
-On user PC, verified scaffold root: force-app/, config/, scripts/, .vscode/, .husky/, sfdx-project.json, package.json, README.md, .gitignore and standard tooling files. Both planning files verified in GitHub main branch. DOCX uploaded to docs/ on GitHub main. Planned: docs/, data/.
+On user PC, verified scaffold root: force-app/, config/, scripts/, .vscode/, .husky/, sfdx-project.json, package.json, README.md, .gitignore and standard tooling files. Both planning files verified in GitHub main branch. DOCX uploaded to docs/ on GitHub main. Citizen metadata verified in force-app/main/default/objects/Citizen__c/, tabs/Citizen__c.tab-meta.xml and layouts/Citizen__c-Citizen Layout.layout-meta.xml. Department metadata retrieved in objects/Department__c/, tabs/Department__c.tab-meta.xml and layouts/Department__c-Department Layout.layout-meta.xml (GitHub commit pending). Planned: data/.
 
 ## Test / deployment evidence
 Org authentication verified via screenshot. No metadata deployment or Apex tests yet; user reports tracking form submitted.
 
 ## Next task
-M1.1: Retrieve Citizen page layout, verify Git root, commit/push metadata and status. Then begin Department__c.
+M1.2: Commit/push Department metadata and updated status. Next M1.3: create Grievance__c with auto-number, Citizen and Department lookup fields, complaint category, priority, status, SLA and resolution fields. Capture Epic A evidence.
